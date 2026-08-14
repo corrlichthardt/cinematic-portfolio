@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 .fallow/
+.firebase/
+.agents/
+skills-lock.json
 *.local
 
 # Local portfolio media
