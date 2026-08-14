@@ -33,7 +33,7 @@
   body {
     margin: 0;
     min-width: 320px;
-    min-height: 100vh;
+    min-height: 100svh;
     background: #000;
     color: var(--color-ivory);
     font-family: var(--font-sans), serif;
@@ -45,7 +45,7 @@
   }
 
   #root {
-    min-height: 100vh;
+    min-height: 100svh;
   }
 }
 

@@ -76,6 +76,43 @@ npm run fallow:fix:dry
 - `.fallow/` is ignored because it contains local Fallow cache files.
 - The current generated audit reports no issues, no code duplication, no circular dependencies, and no dead exports.
 
+## Firebase Hosting
+
+The live site is deployed with classic Firebase Hosting as a static Vite single-page app.
+
+Firebase project config:
+
+- [firebase.json](/C:/Users/corri/Documents/Projects/artofcorr/firebase.json) deploys the generated `dist/` folder.
+- [.firebaserc](/C:/Users/corri/Documents/Projects/artofcorr/.firebaserc) stores the default Firebase project alias.
+- `.firebase/`, `.agents/`, and `skills-lock.json` are local tooling/cache files and are ignored.
+
+Initial setup on a new machine:
+
+```bash
+npm install
+npm install -g firebase-tools
+firebase login
+firebase use
+```
+
+Deploy flow:
+
+```bash
+npm run lint
+npm run test
+npm run build
+firebase deploy --only hosting
+```
+
+Local production preview with Firebase Hosting:
+
+```bash
+npm run build
+firebase emulators:start --only hosting
+```
+
+The Firebase Hosting config includes a catch-all rewrite to `/index.html` so direct visits to routes such as `/photography`, `/videography`, and `/contact` work after deployment.
+
 ## Project Structure
 
 ```text

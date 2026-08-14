@@ -9,7 +9,7 @@ export function HomeHero() {
 
   return (
     <main
-      className="hero-background relative isolate min-h-screen overflow-hidden bg-ink text-white"
+      className="hero-background relative isolate h-svh overflow-hidden bg-ink text-white sm:min-h-screen sm:h-auto"
       aria-label={intl.formatMessage({ id: 'hero.ariaLabel' })}
     >
       <SidePageLinks />
@@ -17,8 +17,8 @@ export function HomeHero() {
         <MoonPhaseNavigation />
       </div>
 
-      <section className="relative flex min-h-screen items-end px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
-        <div className="uppercase mx-auto flex w-full max-w-7xl flex-col gap-8 lg:justify-end">
+      <section className="relative flex h-full items-end px-5 pb-5 pt-32 sm:min-h-screen sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+        <div className="uppercase mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-8 lg:justify-end">
           <HeroHeading title={intl.formatMessage({ id: 'hero.title' })} />
           <SocialRail mobilePlacement="inline" />
         </div>
