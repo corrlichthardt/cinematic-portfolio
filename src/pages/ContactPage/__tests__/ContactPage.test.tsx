@@ -41,10 +41,9 @@ describe('ContactPage', () => {
       'order-2',
       'lg:order-1',
     )
-    expect(screen.getByRole('form', { name: 'Contact form' })).toHaveAttribute(
-      'action',
-      'mailto:theartofcorr@gmail.com?subject=New%20inquiry%20from%20artofcorr',
-    )
+    expect(
+      screen.getByRole('form', { name: 'Contact form' }),
+    ).not.toHaveAttribute('action')
     expect(screen.getByRole('textbox', { name: 'Name' })).toBeRequired()
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
       'type',

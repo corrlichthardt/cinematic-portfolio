@@ -1,13 +1,42 @@
+import type { FormEvent } from 'react'
 import { useIntl } from 'react-intl'
 import { PageHeader } from '../../components/molecules/PageHeader'
 import { SidePageLinks } from '../../components/molecules/SidePageLinks'
 import { SocialRail } from '../../components/molecules/SocialRail'
+import { buildContactMailtoUrl } from './contactPageUtils'
 
 const contactEmail = 'theartofcorr@gmail.com'
-const contactFormAction = `mailto:${contactEmail}?subject=New%20inquiry%20from%20artofcorr`
 
 export function ContactPage() {
   const intl = useIntl()
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const formData = new FormData(event.currentTarget)
+    window.location.href = buildContactMailtoUrl({
+      email: contactEmail,
+      subject: intl.formatMessage({ id: 'page.contact.emailSubject' }),
+      fields: [
+        {
+          label: intl.formatMessage({ id: 'page.contact.nameLabel' }),
+          value: formData.get('name'),
+        },
+        {
+          label: intl.formatMessage({ id: 'page.contact.emailLabel' }),
+          value: formData.get('email'),
+        },
+        {
+          label: intl.formatMessage({ id: 'page.contact.projectLabel' }),
+          value: formData.get('project'),
+        },
+        {
+          label: intl.formatMessage({ id: 'page.contact.messageLabel' }),
+          value: formData.get('message'),
+        },
+      ],
+    })
+  }
 
   return (
     <main className="min-h-screen bg-[#050505] text-ivory">
@@ -20,11 +49,9 @@ export function ContactPage() {
         />
         <section className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-5 pb-28 pt-12 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(18rem,0.92fr)] lg:px-12">
           <form
-            action={contactFormAction}
             aria-label={intl.formatMessage({ id: 'page.contact.formLabel' })}
             className="order-2 grid gap-5 lg:order-1"
-            encType="text/plain"
-            method="post"
+            onSubmit={handleSubmit}
           >
             <label className="grid gap-2 text-[0.58rem] uppercase tracking-[0.38em] text-white/68">
               {intl.formatMessage({ id: 'page.contact.nameLabel' })}

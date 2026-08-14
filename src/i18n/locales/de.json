@@ -56,6 +56,7 @@
   "page.contact.title": "Kontakt",
   "page.contact.description": "Buchungen, Auftraege, Kooperationen und seltsame kleine Ideen sind hier willkommen.",
   "page.contact.formLabel": "Kontaktformular",
+  "page.contact.emailSubject": "Neue Anfrage von artofcorr",
   "page.contact.nameLabel": "Name",
   "page.contact.emailLabel": "E-Mail",
   "page.contact.projectLabel": "Projekt",
