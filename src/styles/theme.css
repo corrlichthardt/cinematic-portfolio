@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-brand: 'Pirata One', serif;
+  --font-sans: Arial, sans-serif;
+  --color-ink: #0d0a0a;
+  --color-ember: #b34a1f;
+  --color-blood: #b2383c;
+  --color-gold: #d2a15b;
+  --color-ivory: #f4efe7;
+  --shadow-hero: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  :root {
+    color: var(--color-ivory);
+    background-color: var(--color-ink);
+    font-family: var(--font-sans), serif;
+    --hero-image:
+      linear-gradient(120deg, rgba(8, 7, 8, 0.5), rgba(8, 7, 8, 0.28)),
+      url('/background_image.jpg');
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--color-ink);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: #000;
+    color: var(--color-ivory);
+    font-family: var(--font-sans), serif;
+    letter-spacing: 0.08em;
+  }
+
+  body::selection {
+    background: rgba(210, 161, 91, 0.35);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .hero-background {
+    background-image: var(--hero-image);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.2);
+  }
+
+  .font-brand-name {
+    font-family: var(--font-brand), serif;
+  }
+
+  .custom-cursor {
+    display: none;
+  }
+
+  .moon-logo-loader {
+    background: #000;
+  }
+
+  .moon-loader-vignette {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(244, 239, 231, 0.04),
+        transparent 24% 76%,
+        rgba(244, 239, 231, 0.04)
+      ),
+      radial-gradient(
+        circle at center,
+        transparent 0 45%,
+        rgba(244, 239, 231, 0.08) 100%
+      );
+    animation: moon-loader-drift 7s ease-in-out infinite alternate;
+  }
+
+  .moon-loader-stars {
+    overflow: hidden;
+    perspective: 900px;
+  }
+
+  .moon-loader-star {
+    box-shadow: 0 0 10px rgba(244, 239, 231, 0.48);
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate(var(--star-start-x), var(--star-start-y)) scale(0.2);
+    animation: moon-loader-star-flight var(--star-duration) linear infinite;
+  }
+
+  .moon-loader-star::after {
+    content: none;
+  }
+
+  .moon-loader-orbit {
+    animation: moon-loader-orbit 9s linear infinite;
+  }
+
+  .moon-loader-phase {
+    animation: moon-loader-phase-breathe 2.8s ease-in-out infinite alternate;
+  }
+
+  .moon-loader-phase:nth-child(even) {
+    animation-delay: -1.4s;
+  }
+
+  .moon-loader-inner-ring {
+    animation: moon-loader-pulse 2.8s ease-in-out infinite;
+  }
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none;
+  }
+
+  .has-custom-cursor input,
+  .has-custom-cursor textarea,
+  .has-custom-cursor [contenteditable='true'] {
+    cursor: text;
+  }
+
+  .has-custom-cursor select {
+    cursor: default;
+  }
+
+  .has-custom-cursor [data-native-cursor='zoom-in'],
+  .has-custom-cursor [data-native-cursor='zoom-in'] * {
+    cursor: zoom-in;
+  }
+
+  .has-custom-cursor [data-native-cursor='zoom-out'],
+  .has-custom-cursor [data-native-cursor='zoom-out'] * {
+    cursor: zoom-out;
+  }
+
+  .custom-cursor {
+    display: block;
+    height: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    transition: opacity 180ms ease;
+    width: 0;
+    z-index: 9999;
+  }
+
+  .custom-cursor--visible {
+    opacity: 1;
+  }
+
+  .custom-cursor--native {
+    opacity: 0;
+  }
+
+  .custom-cursor__ring,
+  .custom-cursor__dot {
+    border-radius: 9999px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    translate: -50% -50%;
+  }
+
+  .custom-cursor__ring {
+    border: 1px solid rgba(244, 239, 231, 0.74);
+    box-shadow:
+      0 0 0 1px rgba(210, 161, 91, 0.18),
+      0 0 24px rgba(244, 239, 231, 0.16);
+    height: 1.75rem;
+    transition:
+      border-color 180ms ease,
+      height 180ms ease,
+      width 180ms ease,
+      box-shadow 180ms ease;
+    width: 1.75rem;
+  }
+
+  .custom-cursor__dot {
+    background: var(--color-gold);
+    height: 0.28rem;
+    opacity: 0.88;
+    transition:
+      height 180ms ease,
+      opacity 180ms ease,
+      width 180ms ease;
+    width: 0.28rem;
+  }
+
+  .custom-cursor--interactive .custom-cursor__ring {
+    border-color: var(--color-gold);
+    box-shadow:
+      0 0 0 1px rgba(210, 161, 91, 0.26),
+      0 0 30px rgba(210, 161, 91, 0.22);
+    height: 2.65rem;
+    width: 2.65rem;
+  }
+
+  .custom-cursor--interactive .custom-cursor__dot {
+    height: 0.18rem;
+    opacity: 0.58;
+    width: 0.18rem;
+  }
+}
+
+@keyframes moon-loader-orbit {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes moon-loader-pulse {
+  0%,
+  100% {
+    scale: 0.96;
+    opacity: 0.45;
+  }
+
+  50% {
+    scale: 1.04;
+    opacity: 0.78;
+  }
+}
+
+@keyframes moon-loader-phase-breathe {
+  from {
+    opacity: 0.78;
+    scale: 0.94;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes moon-loader-drift {
+  from {
+    transform: scale(1) rotate(0deg);
+  }
+
+  to {
+    transform: scale(1.04) rotate(2deg);
+  }
+}
+
+@keyframes moon-loader-star-flight {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate(var(--star-start-x), var(--star-start-y)) scale(0.28);
+  }
+
+  18% {
+    opacity: 0.22;
+  }
+
+  72% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate(var(--star-end-x), var(--star-end-y)) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon-loader-vignette,
+  .moon-loader-stars,
+  .moon-loader-star,
+  .moon-loader-orbit,
+  .moon-loader-phase,
+  .moon-loader-inner-ring {
+    animation: none;
+  }
+}
