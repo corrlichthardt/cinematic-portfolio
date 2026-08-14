@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { contactEmail } from '../../../common/constants'
 import { renderWithProviders } from '../../../test/renderWithProviders'
 import { ContactPage } from '..'
 
@@ -64,7 +65,7 @@ describe('ContactPage', () => {
         .closest('aside'),
     ).not.toHaveClass('border-l')
     expect(
-      screen.getByRole('link', { name: 'theartofcorr@gmail.com' }),
-    ).toHaveAttribute('href', 'mailto:theartofcorr@gmail.com')
+      screen.getByRole('link', { name: contactEmail }),
+    ).toHaveAttribute('href', `mailto:${contactEmail}`)
   })
 })

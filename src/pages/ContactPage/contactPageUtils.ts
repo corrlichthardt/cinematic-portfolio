@@ -1,13 +1,4 @@
-type ContactMailtoField = {
-  label: string
-  value: FormDataEntryValue | null
-}
-
-type ContactMailtoOptions = {
-  email: string
-  fields: readonly ContactMailtoField[]
-  subject: string
-}
+import type { ContactMailtoOptions } from './types'
 
 function getFieldValue(value: FormDataEntryValue | null): string {
   return typeof value === 'string' ? value.trim() : ''

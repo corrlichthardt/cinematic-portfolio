@@ -1,16 +1,15 @@
-import type { FormEvent } from 'react'
 import { useIntl } from 'react-intl'
 import { PageHeader } from '../../components/molecules/PageHeader'
 import { SidePageLinks } from '../../components/molecules/SidePageLinks'
 import { SocialRail } from '../../components/molecules/SocialRail'
+import { contactEmail } from '../../common/constants'
 import { buildContactMailtoUrl } from './contactPageUtils'
-
-const contactEmail = 'theartofcorr@gmail.com'
+import type { ContactFormSubmitHandler } from './types'
 
 export function ContactPage() {
   const intl = useIntl()
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const handleSubmit: ContactFormSubmitHandler = (event) => {
     event.preventDefault()
 
     const formData = new FormData(event.currentTarget)
