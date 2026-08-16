@@ -1,4 +1,5 @@
 import { useIntl } from 'react-intl'
+import { ScrollToTopButton } from '../../components/atoms/ScrollToTopButton'
 import { PageHeader } from '../../components/molecules/PageHeader'
 import { SidePageLinks } from '../../components/molecules/SidePageLinks'
 
@@ -23,6 +24,7 @@ export function ShopPage() {
           </p>
         </div>
       </div>
+      <ScrollToTopButton />
     </main>
   )
 }

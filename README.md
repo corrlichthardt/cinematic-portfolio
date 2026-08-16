@@ -119,10 +119,18 @@ The Firebase Hosting config includes a catch-all rewrite to `/index.html` so dir
 src/
   assets/
   common/
+    constants.ts
+    socialLinks.ts
+    utils.ts
   components/
-    atoms/
-    molecules/
-    organisms/
+    atoms/ | molecules/ | organisms/
+      ComponentName/
+        __tests__/
+        hooks/
+        utils/
+        ComponentName.tsx
+        index.ts
+        types.ts
   contexts/
     LanguageContext/
   i18n/
@@ -151,8 +159,11 @@ src/
 - Component folders use PascalCase, for example `BrandLogo`, `MoonPhaseNavigation`, and `HomeHero`.
 - Each component lives in its own folder with an `index.ts` export.
 - Shared component types live in `types.ts` when needed.
-- Pure helper functions that are specific to one component or page live in colocated utility files such as `moonPhaseNavigationUtils.ts`, `photographyPageUtils.ts`, or `videographyPageUtils.ts`.
+- Component-owned hooks live in a colocated `hooks/` folder.
+- Component-owned pure helpers live in a colocated `utils/` folder.
+- Page-specific pure helper functions can live in colocated utility files such as `photographyPageUtils.ts` or `videographyPageUtils.ts`.
 - Broadly reusable helpers live in `src/common/utils.ts`.
+- Shared constants and data used across components live in focused files under `src/common/`, such as `constants.ts` and `socialLinks.ts`.
 - Tests live in a sibling `__tests__` folder.
 - Components are placed at the smallest sensible atomic level: `atoms`, `molecules`, or `organisms`.
 
@@ -193,6 +204,7 @@ When adding user-facing copy, update both locale files together.
 - Imported UI assets and route-specific media live in `src/assets/`
 - Static site-level files such as the favicon and homepage background live in `public/`
 - The photography gallery currently imports images from `src/assets/photography/`
+- Large portfolio media is intentionally ignored by git and should be restored locally before building or deploying from a fresh clone.
 
 ## Navigation
 

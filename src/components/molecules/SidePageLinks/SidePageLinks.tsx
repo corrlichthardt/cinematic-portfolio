@@ -26,7 +26,7 @@ export function SidePageLinks({
   return (
     <aside
       aria-label={intl.formatMessage({ id: 'side.pageLinksLabel' })}
-      className={`absolute right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-10 sm:right-6 sm:flex lg:right-8 ${className ?? ''}`}
+      className={`absolute right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-10 md:right-6 md:flex lg:right-8 ${className ?? ''}`}
     >
       {pageLinks.map((link) => (
         <div key={link.label} className="[writing-mode:vertical-rl]">

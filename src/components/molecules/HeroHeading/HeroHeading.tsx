@@ -6,8 +6,8 @@ export function HeroHeading({ title }: HeroHeadingProps) {
   const intl = useIntl()
 
   return (
-    <div className="flex w-full flex-col gap-3 sm:gap-8">
-      <div className="flex flex-col items-start gap-2 sm:hidden">
+    <div className="flex w-full flex-col gap-3 md:gap-8">
+      <div className="flex flex-col items-start gap-2 md:hidden">
         <p className="text-left text-[0.55rem] uppercase tracking-[0.45em] text-white/80">
           {intl.formatMessage({ id: 'hero.eyebrow.visual' })}
         </p>
@@ -16,7 +16,7 @@ export function HeroHeading({ title }: HeroHeadingProps) {
           className="mt-1 h-px w-10 bg-gold opacity-80"
         />
       </div>
-      <div className="hidden w-full items-end justify-between gap-6 sm:flex">
+      <div className="hidden w-full items-end justify-between gap-6 md:flex">
         <Eyebrow
           label={intl.formatMessage({ id: 'hero.eyebrow.world' })}
           detail={intl.formatMessage({ id: 'hero.eyebrow.worldDetail' })}

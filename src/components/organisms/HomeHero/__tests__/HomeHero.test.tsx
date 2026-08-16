@@ -27,6 +27,9 @@ describe('HomeHero', () => {
     expect(
       screen.getByRole('button', { name: 'Switch language to German' }),
     ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Choose your path' }).closest('div'),
+    ).toHaveClass('z-[60]')
     expect(screen.getAllByRole('link', { name: 'Contact' })).toHaveLength(2)
     expect(screen.getAllByRole('link', { name: 'About' })).toHaveLength(2)
   })

@@ -28,6 +28,7 @@ export type MoonPhaseNavigationProps = {
   mobileMenuId?: string
   mobileMenuOpen?: boolean
   showMobileHomeLink?: boolean
+  showMobileSocialLinks?: boolean
   mobileTrigger?: 'internal' | 'external'
 }
 
@@ -69,6 +70,7 @@ export type NavigationSurfaceProps = {
   menuSurfaceClasses: string
   mobileMenuId: string
   showMobileHomeLink: boolean
+  showMobileSocialLinks: boolean
 }
 
 export type BuildMoonLinksOptions = {
@@ -81,6 +83,11 @@ export type NavigationSurfaceClassNameOptions = {
   isMobileMenuOpen: boolean
   lightDesktopMenuClasses: string
   menuSurfaceClasses: string
+}
+
+export type NavigationSurfaceInnerClassNameOptions = {
+  fullScreenMenu: boolean
+  hasMobileFooter: boolean
 }
 
 export type HomeLinkClassNameOptions = {

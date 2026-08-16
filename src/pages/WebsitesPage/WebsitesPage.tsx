@@ -1,4 +1,5 @@
 import { useIntl } from 'react-intl'
+import { ScrollToTopButton } from '../../components/atoms/ScrollToTopButton'
 import { PageHeader } from '../../components/molecules/PageHeader'
 import { SidePageLinks } from '../../components/molecules/SidePageLinks'
 import therapieWoodImage from '../../assets/websites/website-1.jpg'
@@ -101,6 +102,7 @@ export function WebsitesPage() {
           </div>
         </section>
       </div>
+      <ScrollToTopButton />
     </main>
   )
 }

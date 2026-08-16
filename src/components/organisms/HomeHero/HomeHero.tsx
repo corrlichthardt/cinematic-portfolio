@@ -9,16 +9,16 @@ export function HomeHero() {
 
   return (
     <main
-      className="hero-background relative isolate h-svh overflow-hidden bg-ink text-white sm:min-h-screen sm:h-auto"
+      className="hero-background relative isolate h-svh overflow-hidden bg-ink text-white md:min-h-screen md:h-auto"
       aria-label={intl.formatMessage({ id: 'hero.ariaLabel' })}
     >
       <SidePageLinks />
-      <div className="pointer-events-none absolute left-5 top-5 z-10 flex justify-start sm:inset-x-0 sm:left-0 sm:top-[45%] sm:-translate-y-1/2 sm:justify-center sm:px-4">
-        <MoonPhaseNavigation />
+      <div className="pointer-events-none absolute left-0 top-0 z-[60] flex justify-start px-5 py-4 md:inset-x-0 md:left-0 md:top-[45%] md:-translate-y-1/2 md:justify-center md:px-4 md:py-0">
+        <MoonPhaseNavigation showMobileSocialLinks />
       </div>
 
-      <section className="relative flex h-full items-end px-5 pb-5 pt-32 sm:min-h-screen sm:px-8 sm:py-10 lg:px-12 lg:py-12">
-        <div className="uppercase mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-8 lg:justify-end">
+      <section className="relative flex h-full items-end px-5 pb-5 pt-32 md:min-h-screen md:px-8 md:py-10 lg:px-12 lg:py-12">
+        <div className="uppercase mx-auto flex w-full max-w-7xl flex-col gap-4 md:gap-8 lg:justify-end">
           <HeroHeading title={intl.formatMessage({ id: 'hero.title' })} />
           <SocialRail mobilePlacement="inline" />
         </div>

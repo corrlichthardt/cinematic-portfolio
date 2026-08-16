@@ -4,7 +4,7 @@ import {
   getLabelLayoutClasses,
   getMoonPhaseLinkClassNames,
   isActionMoonPhaseLink,
-} from './moonPhaseLinkUtils'
+} from './utils/moonPhaseLinkUtils'
 import type {
   ActionMoonPhaseLinkProps,
   MoonPhaseLinkContentProps,
@@ -23,7 +23,7 @@ function MoonPhaseLinkContent({
     <>
       <span
         className={joinClasses(
-          'relative flex h-10 w-10 items-center justify-center rounded-full border shadow-[0_0_24px_rgba(0,0,0,0.35)] transition duration-300 sm:h-9 sm:w-9',
+          'relative flex h-10 w-10 items-center justify-center rounded-full border shadow-[0_0_24px_rgba(0,0,0,0.35)] transition duration-300 md:h-9 md:w-9',
           classNames.orbClasses,
         )}
       >

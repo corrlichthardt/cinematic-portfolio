@@ -1,23 +1,10 @@
-import { useEffect, useState } from 'react'
 import { useIntl } from 'react-intl'
+import { useScrollVisibility } from './hooks/useScrollVisibility'
 import type { ScrollToTopButtonProps } from './types'
 
 export function ScrollToTopButton({ threshold = 320 }: ScrollToTopButtonProps) {
   const intl = useIntl()
-  const [isVisible, setIsVisible] = useState(() => window.scrollY > threshold)
-
-  useEffect(() => {
-    function updateVisibility() {
-      setIsVisible(window.scrollY > threshold)
-    }
-
-    updateVisibility()
-    window.addEventListener('scroll', updateVisibility, { passive: true })
-
-    return () => {
-      window.removeEventListener('scroll', updateVisibility)
-    }
-  }, [threshold])
+  const isVisible = useScrollVisibility(threshold)
 
   if (!isVisible) {
     return null

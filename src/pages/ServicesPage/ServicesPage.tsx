@@ -1,4 +1,5 @@
 import { useIntl } from 'react-intl'
+import { ScrollToTopButton } from '../../components/atoms/ScrollToTopButton'
 import { PageHeader } from '../../components/molecules/PageHeader'
 import { SidePageLinks } from '../../components/molecules/SidePageLinks'
 import type { MoonPhaseIconProps, ServiceItem } from './types'
@@ -89,6 +90,7 @@ export function ServicesPage() {
           </ul>
         </div>
       </div>
+      <ScrollToTopButton />
     </main>
   )
 }

@@ -1,11 +1,12 @@
-import { moonNavigationRoutes } from '../../../router/navigation'
+import { moonNavigationRoutes } from '../../../../router/navigation'
 import type {
   BuildMoonLinksOptions,
   HomeLinkClassNameOptions,
   MenuTone,
   MoonLink,
   NavigationSurfaceClassNameOptions,
-} from './types'
+  NavigationSurfaceInnerClassNameOptions,
+} from '../types'
 
 export function getMoonPositionStyle(angle: number) {
   const radians = (angle * Math.PI) / 180
@@ -27,7 +28,7 @@ export function getMenuSurfaceClasses(menuTone: MenuTone): string {
 
 export function getLightDesktopMenuClasses(menuTone: MenuTone): string {
   return menuTone === 'lightOnDesktop'
-    ? 'sm:bg-white sm:shadow-[0_24px_60px_rgba(0,0,0,0.16)] sm:backdrop-blur-0'
+    ? 'md:bg-white md:shadow-[0_24px_60px_rgba(0,0,0,0.16)] md:backdrop-blur-0'
     : ''
 }
 
@@ -39,12 +40,12 @@ export function getHomeLinkToneClasses(menuTone: MenuTone): string {
 
 export function getLightDesktopHomeLinkClasses(menuTone: MenuTone): string {
   return menuTone === 'lightOnDesktop'
-    ? 'sm:border-black/20 sm:text-black/78 sm:hover:border-gold sm:hover:text-black'
+    ? 'md:border-black/20 md:text-black/78 md:hover:border-gold md:hover:text-black'
     : ''
 }
 
 export function getFullScreenMenuPositionClassName(menuTone: MenuTone): string {
-  return menuTone === 'dark' ? 'sm:top-full' : 'sm:top-[calc(100%+1px)]'
+  return menuTone === 'dark' ? 'md:top-full' : 'md:top-[calc(100%+1px)]'
 }
 
 export function isActionMoonLink(
@@ -93,20 +94,29 @@ export function getNavigationSurfaceClassName({
   menuSurfaceClasses,
 }: NavigationSurfaceClassNameOptions): string {
   const layoutClasses = fullScreenMenu
-    ? `pt-24 sm:absolute sm:inset-auto sm:left-0 sm:top-0 sm:max-h-[calc(100vh-8rem)] sm:w-[min(24rem,calc(100vw-2rem))] sm:overflow-auto sm:p-6 ${lightDesktopMenuClasses}`
-    : 'pt-24 sm:contents sm:overflow-visible sm:bg-transparent sm:p-0 sm:opacity-100 sm:shadow-none sm:backdrop-blur-0'
-  const closedClasses = fullScreenMenu ? '' : 'sm:visible'
+    ? `inset-x-0 bottom-0 top-20 overflow-y-auto py-5 md:absolute md:inset-auto md:left-0 md:top-0 md:max-h-[calc(100vh-8rem)] md:w-[min(24rem,calc(100vw-2rem))] md:p-6 ${lightDesktopMenuClasses}`
+    : 'inset-0 overflow-hidden bg-black md:contents md:overflow-visible md:bg-transparent md:p-0 md:opacity-100 md:shadow-none md:backdrop-blur-0'
+  const closedClasses = fullScreenMenu ? '' : 'md:visible'
   const visibilityClasses = isMobileMenuOpen
     ? 'visible opacity-100'
     : `invisible opacity-0 ${closedClasses}`
 
-  return `fixed inset-0 z-10 overflow-hidden px-5 pb-6 transition-[opacity,visibility] duration-500 ${menuSurfaceClasses} ${layoutClasses} ${visibilityClasses}`
+  return `fixed z-50 overflow-x-hidden px-5 pb-6 transition-[opacity,visibility] duration-500 ${menuSurfaceClasses} ${layoutClasses} ${visibilityClasses}`
 }
 
-export function getNavigationSurfaceInnerClassName(
-  fullScreenMenu: boolean,
-): string {
-  return `relative flex h-full flex-col justify-between gap-8 ${fullScreenMenu ? '' : 'sm:contents'}`
+export function getNavigationSurfaceInnerClassName({
+  fullScreenMenu,
+  hasMobileFooter,
+}: NavigationSurfaceInnerClassNameOptions): string {
+  if (fullScreenMenu) {
+    return 'relative flex min-h-full flex-col justify-between gap-4'
+  }
+
+  if (hasMobileFooter) {
+    return 'relative mt-20 flex max-h-[calc(100svh-9.5rem)] flex-col gap-4 overflow-y-auto pb-4 md:mt-0 md:max-h-none md:overflow-visible md:p-0 md:contents'
+  }
+
+  return 'relative mt-20 flex min-h-full max-h-[calc(100svh-5rem)] flex-col justify-between gap-4 overflow-y-auto py-5 md:mt-0 md:max-h-none md:overflow-visible md:p-0 md:contents'
 }
 
 export function getHomeLinkClassName({
@@ -114,5 +124,5 @@ export function getHomeLinkClassName({
   homeLinkToneClasses,
   lightDesktopHomeLinkClasses,
 }: HomeLinkClassNameOptions): string {
-  return `block w-full border px-5 py-4 text-center text-[0.62rem] uppercase tracking-[0.34em] transition ${homeLinkToneClasses} ${lightDesktopHomeLinkClasses} ${fullScreenMenu ? '' : 'sm:hidden'}`
+  return `block w-full border px-5 py-4 text-center text-[0.62rem] uppercase tracking-[0.34em] transition ${homeLinkToneClasses} ${lightDesktopHomeLinkClasses} ${fullScreenMenu ? '' : 'md:hidden'}`
 }

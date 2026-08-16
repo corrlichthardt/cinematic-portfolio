@@ -104,6 +104,9 @@ export function PhotographyPage() {
                 id: 'page.photography.heroImageAlt',
               })}
               className="h-[68vh] min-h-[30rem] w-full object-cover"
+              decoding="async"
+              fetchPriority="high"
+              loading="eager"
               src={heroImage.src}
             />
             <div className="absolute inset-0 bg-black/35" />
@@ -143,6 +146,7 @@ export function PhotographyPage() {
                 <img
                   alt={getLocalizedImageAlt(image)}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  decoding="async"
                   loading="lazy"
                   src={image.src}
                 />
@@ -219,6 +223,7 @@ export function PhotographyPage() {
           <img
             alt={getLocalizedImageAlt(selectedImage)}
             className="max-h-[92vh] max-w-full object-contain"
+            decoding="async"
             src={selectedImage.src}
           />
         </div>

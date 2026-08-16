@@ -19,7 +19,7 @@ describe('SocialRail', () => {
     expect(screen.getByLabelText('Social media links')).toHaveClass(
       'relative',
       'flex-row',
-      'sm:absolute',
+      'md:absolute',
     )
     expect(screen.getByText('Follow me')).toHaveClass('hidden')
   })
@@ -30,8 +30,8 @@ describe('SocialRail', () => {
     expect(screen.getByLabelText('Social media links')).toHaveClass(
       'bottom-6',
       'flex-row',
-      'sm:top-1/2',
-      'sm:flex-col',
+      'md:top-1/2',
+      'md:flex-col',
     )
   })
 })

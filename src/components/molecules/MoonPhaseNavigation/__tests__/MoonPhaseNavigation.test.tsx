@@ -79,12 +79,25 @@ describe('MoonPhaseNavigation', () => {
     const mobilePath = document.querySelector('#mobile-moon-path')
 
     expect(toggleButton).toHaveAttribute('aria-expanded', 'false')
-    expect(mobilePath).toHaveClass('fixed', 'invisible')
+    expect(toggleButton).toHaveClass('z-[60]', 'self-start')
+    expect(mobilePath).toHaveClass(
+      'fixed',
+      'invisible',
+      'inset-0',
+      'overflow-hidden',
+    )
 
     fireEvent.click(toggleButton)
 
+    expect(toggleButton).toBeVisible()
     expect(toggleButton).toHaveAttribute('aria-expanded', 'true')
-    expect(mobilePath).toHaveClass('visible', 'bg-black/94')
+    expect(document.body.style.overflow).toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe('hidden')
+    expect(mobilePath).toHaveClass('visible', 'z-50', 'bg-black/94')
+    expect(mobilePath?.firstElementChild).toHaveClass(
+      'mt-20',
+      'overflow-y-auto',
+    )
     expect(screen.queryByRole('link', { name: 'Home' })).not.toBeInTheDocument()
   })
 
@@ -102,6 +115,35 @@ describe('MoonPhaseNavigation', () => {
       '/',
     )
     expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('w-full')
+  })
+
+  it('can show social links in the homepage mobile menu', () => {
+    renderWithProviders(<MoonPhaseNavigation showMobileSocialLinks />)
+    const mobilePath = document.querySelector('#mobile-moon-path')
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Choose your path',
+      }),
+    )
+
+    expect(screen.queryByRole('link', { name: 'Home' })).not.toBeInTheDocument()
+    expect(mobilePath?.firstElementChild).toHaveClass(
+      'max-h-[calc(100svh-9.5rem)]',
+      'pb-4',
+    )
+    expect(mobilePath?.firstElementChild).not.toHaveClass('min-h-full')
+    expect(screen.getByRole('link', { name: 'Instagram' })).toHaveAttribute(
+      'href',
+      'https://www.instagram.com/artofcorr/',
+    )
+    expect(
+      screen.getByRole('link', { name: 'Instagram' }).parentElement,
+    ).toHaveClass('absolute', 'bottom-5')
+    expect(screen.getByRole('link', { name: 'YouTube' })).toHaveAttribute(
+      'href',
+      'https://www.youtube.com/@theartofcorr',
+    )
   })
 
   it('can render the fullscreen menu with inverse colours', () => {

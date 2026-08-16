@@ -16,7 +16,11 @@ describe('PageHeader', () => {
     expect(
       screen.getByRole('link', { name: 'About - Back home' }),
     ).toHaveAttribute('href', '/')
-    expect(screen.getByRole('banner')).toHaveClass('border-b', 'border-black')
+    expect(screen.getByRole('banner')).toHaveClass(
+      'z-[70]',
+      'border-b',
+      'border-black',
+    )
     expect(
       screen.queryByRole('link', { name: 'Go to homepage' }),
     ).not.toBeInTheDocument()
@@ -26,7 +30,7 @@ describe('PageHeader', () => {
     )
     expect(screen.getByRole('link', { name: 'Back home' })).toHaveClass(
       'hidden',
-      'sm:block',
+      'md:block',
     )
     expect(screen.getByAltText('Corrina Lichthardt logo')).toBeInTheDocument()
   })
@@ -54,10 +58,11 @@ describe('PageHeader', () => {
     )
     expect(
       document.querySelector('nav[aria-label="Choose your path"]'),
-    ).toHaveClass('sm:top-full')
+    ).toHaveClass('md:top-full')
     expect(document.querySelector('#header-mobile-moon-path')).toHaveClass(
-      'pt-24',
-      'sm:top-0',
+      'top-20',
+      'overflow-y-auto',
+      'md:top-0',
     )
     expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('w-full')
   })
@@ -76,6 +81,6 @@ describe('PageHeader', () => {
 
     expect(
       document.querySelector('nav[aria-label="Choose your path"]'),
-    ).toHaveClass('sm:top-[calc(100%+1px)]')
+    ).toHaveClass('md:top-[calc(100%+1px)]')
   })
 })

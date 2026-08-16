@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
 import { useIntl } from 'react-intl'
+import { useBodyScrollLock } from './hooks/useBodyScrollLock'
+import { useLoaderLifecycle } from './hooks/useLoaderLifecycle'
 import type { MoonLogoLoaderProps, Star, StarStyle } from './types'
 
 const moonPhases: readonly string[] = [
@@ -315,36 +316,11 @@ export function MoonLogoLoader({
   onComplete,
 }: MoonLogoLoaderProps) {
   const intl = useIntl()
-  const [isLeaving, setIsLeaving] = useState(false)
-  const [isVisible, setIsVisible] = useState(true)
-
-  useLayoutEffect(() => {
-    if (!isVisible) {
-      return undefined
-    }
-
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      document.body.style.overflow = previousOverflow
-    }
-  }, [isVisible])
-
-  useEffect(() => {
-    const leaveTimer = window.setTimeout(() => {
-      setIsLeaving(true)
-    }, durationMs)
-    const removeTimer = window.setTimeout(() => {
-      setIsVisible(false)
-      onComplete?.()
-    }, durationMs + 650)
-
-    return () => {
-      window.clearTimeout(leaveTimer)
-      window.clearTimeout(removeTimer)
-    }
-  }, [durationMs, onComplete])
+  const { isLeaving, isVisible } = useLoaderLifecycle({
+    durationMs,
+    onComplete,
+  })
+  useBodyScrollLock(isVisible)
 
   if (!isVisible) {
     return null
@@ -371,7 +347,7 @@ export function MoonLogoLoader({
         ))}
       </div>
 
-      <div className="relative grid h-[min(56.7vw,24.75rem)] w-[min(56.7vw,24.75rem)] place-items-center">
+      <div className="relative grid h-[var(--loader-size)] w-[var(--loader-size)] place-items-center [--loader-size:min(56.7vw,62svh,24.75rem)]">
         <div
           aria-hidden="true"
           className="moon-loader-axis absolute left-1/2 top-1/2 h-px w-[136%] -translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(90deg,transparent_0%,rgba(244,239,231,0.36)_10%,rgba(244,239,231,0.36)_90%,transparent_100%)]"
@@ -393,7 +369,7 @@ export function MoonLogoLoader({
                 className="moon-loader-phase absolute left-1/2 top-1/2 grid h-9 w-9 place-items-center rounded-full border border-[rgba(244,239,231,0.45)] bg-[rgba(10,8,8,0.72)] shadow-[0_0_24px_rgba(0,0,0,0.35)] sm:h-10 sm:w-10"
                 key={phaseFill}
                 style={{
-                  transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(calc(-1 * min(28.35vw, 12.38rem))) rotate(-${angle}deg)`,
+                  transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(calc(var(--loader-size) / -2)) rotate(-${angle}deg)`,
                 }}
               >
                 <span
@@ -411,7 +387,7 @@ export function MoonLogoLoader({
 
         <div
           aria-hidden="true"
-          className="moon-loader-inner-ring absolute h-[min(33.5vw,14.6rem)] w-[min(33.5vw,14.6rem)] rounded-full border border-white/18"
+          className="moon-loader-inner-ring absolute h-[calc(var(--loader-size)*0.59)] w-[calc(var(--loader-size)*0.59)] rounded-full border border-white/18"
         />
 
         <p className="absolute left-1/2 top-[calc(50%-.9rem)] -translate-x-1/2 text-[0.55rem] uppercase tracking-[0.35em] text-white/60">

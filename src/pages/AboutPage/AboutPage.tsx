@@ -1,8 +1,12 @@
 import { useIntl } from 'react-intl'
+import { ScrollToTopButton } from '../../components/atoms/ScrollToTopButton'
 import { PageHeader } from '../../components/molecules/PageHeader'
 import { SidePageLinks } from '../../components/molecules/SidePageLinks'
 
-const aboutPortrait = new URL('../../assets/me.JPG', import.meta.url).href
+const aboutPortrait = new URL(
+  '../../assets/about-portrait.jpg',
+  import.meta.url,
+).href
 
 export function AboutPage() {
   const intl = useIntl()
@@ -20,6 +24,9 @@ export function AboutPage() {
             <img
               alt={intl.formatMessage({ id: 'page.about.imageAlt' })}
               className="h-full w-full object-cover object-[center_38%]"
+              decoding="async"
+              fetchPriority="high"
+              loading="eager"
               src={aboutPortrait}
             />
             <div
@@ -43,6 +50,7 @@ export function AboutPage() {
           </div>
         </section>
       </div>
+      <ScrollToTopButton />
     </main>
   )
 }

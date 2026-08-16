@@ -27,7 +27,7 @@ export function PageHeader({
 
   return (
     <header
-      className={`relative flex min-h-20 items-center justify-between gap-4 border-b border-black bg-black px-5 py-4 text-center sm:px-8 lg:px-12 ${className ?? ''}`}
+      className={`relative z-[70] flex min-h-20 items-center justify-between gap-4 border-b border-black bg-black px-5 py-4 text-center sm:px-8 lg:px-12 ${className ?? ''}`}
     >
       <button
         aria-controls="header-mobile-moon-path"
@@ -66,14 +66,14 @@ export function PageHeader({
           to="/"
         >
           <h1
-            className={`text-[0.72rem] font-normal uppercase sm:text-sm ${titleColorClassName} ${titleClassName ?? ''}`}
+            className={`text-[0.72rem] font-normal uppercase md:text-sm ${titleColorClassName} ${titleClassName ?? ''}`}
           >
             {intl.formatMessage({ id: titleMessageId })}
           </h1>
         </Link>
       </div>
       <Link
-        className={`hidden justify-self-end text-[0.55rem] uppercase tracking-[0.32em] transition sm:block ${homeLinkColorClassName}`}
+        className={`hidden justify-self-end text-[0.55rem] uppercase tracking-[0.32em] transition md:block ${homeLinkColorClassName}`}
         to="/"
       >
         {intl.formatMessage({ id: 'page.backHome' })}

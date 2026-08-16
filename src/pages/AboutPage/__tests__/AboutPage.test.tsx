@@ -26,6 +26,9 @@ describe('AboutPage', () => {
     expect(
       screen.getByRole('img', { name: 'Portrait of Corrina' }),
     ).toBeInTheDocument()
+    expect(
+      screen.getByRole('img', { name: 'Portrait of Corrina' }),
+    ).toHaveAttribute('src', expect.stringContaining('about-portrait.jpg'))
     expect(screen.getByText('Behind the work')).toBeInTheDocument()
     expect(
       screen.getByText('Behind the work').parentElement?.parentElement,

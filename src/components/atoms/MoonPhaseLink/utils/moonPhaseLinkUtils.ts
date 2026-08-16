@@ -1,41 +1,41 @@
-import { joinClasses } from '../../../common/utils'
+import { joinClasses } from '../../../../common/utils'
 import type {
   MoonPhaseLinkClassNameOptions,
   MoonPhaseLinkClassNames,
   MoonPhaseLinkLayout,
   MoonPhaseLinkProps,
   MoonPhaseLinkTone,
-} from './types'
+} from '../types'
 
 const stackedLabelClassesByTone: Record<MoonPhaseLinkTone, string> = {
   dark: 'text-white/72 group-hover:text-white',
   light: 'text-black/72 group-hover:text-black',
   lightOnDesktop:
-    'text-white/72 group-hover:text-white sm:text-black/72 sm:group-hover:text-black',
+    'text-white/72 group-hover:text-white md:text-black/72 md:group-hover:text-black',
 }
 
 const stackedActiveLabelClassesByTone: Record<MoonPhaseLinkTone, string> = {
   dark: 'font-semibold text-white',
   light: 'font-semibold text-black',
-  lightOnDesktop: 'font-semibold text-white sm:text-black',
+  lightOnDesktop: 'font-semibold text-white md:text-black',
 }
 
 const lightStackedOrbClassesByTone: Record<MoonPhaseLinkTone, string> = {
   dark: '',
   light: 'border-black/22 bg-white',
-  lightOnDesktop: 'sm:border-black/22 sm:bg-white',
+  lightOnDesktop: 'md:border-black/22 md:bg-white',
 }
 
 const sharedClassesByLayout: Record<MoonPhaseLinkLayout, string> = {
   responsive:
-    'group relative z-10 flex min-w-0 items-center gap-3 border-0 bg-transparent p-0 no-underline sm:absolute sm:block sm:min-w-0 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:left-[var(--moon-x)] sm:top-[var(--moon-y)]',
+    'group relative z-10 flex min-w-0 items-center gap-3 border-0 bg-transparent p-0 no-underline md:absolute md:block md:min-w-0 md:-translate-x-1/2 md:-translate-y-1/2 md:left-[var(--moon-x)] md:top-[var(--moon-y)]',
   stacked:
     'group relative z-10 flex min-w-0 items-center gap-3 border-0 bg-transparent p-0 no-underline',
 }
 
 const labelLayoutClassesByLayout: Record<MoonPhaseLinkLayout, string> = {
   responsive:
-    'sm:absolute sm:left-1/2 sm:top-full sm:mt-3 sm:min-w-0 sm:max-w-none sm:-translate-x-1/2 sm:rounded-full sm:border sm:border-white/15 sm:bg-black/55 sm:px-3 sm:py-1 sm:text-center sm:text-[0.58rem] sm:tracking-[0.38em] sm:opacity-0',
+    'md:absolute md:left-1/2 md:top-full md:mt-3 md:min-w-0 md:max-w-none md:-translate-x-1/2 md:rounded-full md:border md:border-white/15 md:bg-black/55 md:px-3 md:py-1 md:text-center md:text-[0.58rem] md:tracking-[0.38em] md:opacity-0',
   stacked: '',
 }
 
@@ -45,9 +45,9 @@ const stackedOrbShadowClassesByLayout: Record<MoonPhaseLinkLayout, string> = {
 }
 
 const responsiveLabelClasses =
-  'text-white/72 group-hover:text-white sm:text-white/0 sm:group-hover:text-white/85 sm:group-hover:opacity-100'
+  'text-white/72 group-hover:text-white md:text-white/0 md:group-hover:text-white/85 md:group-hover:opacity-100'
 const responsiveActiveLabelClasses =
-  'font-semibold text-white sm:text-white/90 sm:opacity-100'
+  'font-semibold text-white md:text-white/90 md:opacity-100'
 
 function getActiveStackedLabelClasses(
   isActive: boolean,

@@ -36,7 +36,7 @@ describe('ContactPage', () => {
     )
     expect(screen.getByLabelText('Social media links')).toHaveClass(
       'bottom-6',
-      'sm:top-1/2',
+      'md:top-1/2',
     )
     expect(screen.getByRole('form', { name: 'Contact form' })).toHaveClass(
       'order-2',
