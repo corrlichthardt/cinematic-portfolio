@@ -63,6 +63,18 @@ describe('PhotographyPage', () => {
       'sm:top-1/2',
     )
 
+    fireEvent.click(screen.getByRole('button', { name: 'Previous' }))
+
+    expect(
+      screen.getByRole('dialog', { name: 'Photography 56 website' }),
+    ).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+
+    expect(
+      screen.getByRole('dialog', { name: 'Photography 1 website' }),
+    ).toBeInTheDocument()
+
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
 
     expect(

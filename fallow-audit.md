@@ -6,7 +6,7 @@
 
 | Metric | Value |
 |:-------|------:|
-| Total LOC | 5147 |
+| Total LOC | 5190 |
 | Avg Cyclomatic | 1.4 |
 | P90 Cyclomatic | 2 |
 | Dead Files | 0.0% |
@@ -36,7 +36,7 @@
 | `src/components/atoms/BrandLogo/BrandLogo.tsx` | 94.8 | 1 | 1 | 0% | 0.14 | 4.1 |
 | `src/components/atoms/SideLabelLink/SideLabelLink.tsx` | 94.9 | 1 | 1 | 0% | 0.15 | 4.1 |
 | `src/pages/VideographyPage/videographyPageUtils.ts` | 89.4 | 1 | 1 | 0% | 0.29 | 2.0 |
-| `src/pages/PhotographyPage/photographyPageUtils.ts` | 92.4 | 1 | 1 | 0% | 0.20 | 3.0 |
+| `src/pages/PhotographyPage/photographyPageUtils.ts` | 91.2 | 1 | 1 | 0% | 0.20 | 3.0 |
 | `src/components/organisms/MoonLogoLoader/MoonLogoLoader.tsx` | 93.9 | 1 | 3 | 0% | 0.02 | 3.0 |
 | `src/components/atoms/CustomCursor/utils/customCursorUtils.ts` | 95.8 | 1 | 0 | 0% | 0.28 | 3.0 |
 | `src/components/atoms/CustomCursor/hooks/useCustomCursor.ts` | 91.7 | 1 | 2 | 0% | 0.13 | 2.9 |
@@ -88,14 +88,15 @@
 
 **Average maintainability index:** 94.0/100
 
-### Hotspots (2 files, since 6 months)
+### Hotspots (3 files, since 6 months)
 
 | File | Score | Commits | Churn | Density | Fan-in | Trend |
 |:-----|:------|:--------|:------|:--------|:-------|:------|
-| `src/pages/ContactPage/__tests__/ContactPage.test.tsx` | 100.0 | 4 | 106 | 0.02 | 0 | cooling |
-| `src/pages/ContactPage/ContactPage.tsx` | 50.0 | 4 | 181 | 0.01 | 1 | cooling |
+| `src/pages/ContactPage/__tests__/ContactPage.test.tsx` | 66.7 | 5 | 108 | 0.02 | 0 | cooling |
+| `src/components/organisms/HomeHero/HomeHero.tsx` | 59.8 | 3 | 44 | 0.03 | 1 | cooling |
+| `src/pages/ContactPage/ContactPage.tsx` | 33.3 | 5 | 183 | 0.01 | 1 | cooling |
 
-*51 files excluded (< 3 commits)*
+*59 files excluded (< 3 commits)*
 
 ---
 

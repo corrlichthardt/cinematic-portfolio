@@ -5,6 +5,7 @@ import { PageHeader } from '../../components/molecules/PageHeader'
 import {
   getGalleryItemClassName,
   getPhotographyImages,
+  preloadPhotographyImage,
 } from './photographyPageUtils'
 import type { PhotographyImage } from './types'
 
@@ -31,12 +32,13 @@ const galleryImages = photographyImages.filter(
 export function PhotographyPage() {
   const intl = useIntl()
   const title = intl.formatMessage({ id: 'page.photography.title' })
-  const [selectedImage, setSelectedImage] = useState<
-    PhotographyImage | undefined
+  const [selectedImageIndex, setSelectedImageIndex] = useState<
+    number | undefined
   >()
-  const selectedImageIndex = selectedImage
-    ? galleryImages.findIndex((image) => image.src === selectedImage.src)
-    : -1
+  const selectedImage =
+    selectedImageIndex === undefined
+      ? undefined
+      : galleryImages[selectedImageIndex]
   const getLocalizedImageAlt = useCallback(
     (image: PhotographyImage) =>
       intl.formatMessage(
@@ -47,17 +49,17 @@ export function PhotographyPage() {
   )
   const showImageAtOffset = useCallback(
     (offset: number) => {
-      if (galleryImages.length === 0 || selectedImageIndex < 0) {
-        return
-      }
+      setSelectedImageIndex((currentIndex) => {
+        if (currentIndex === undefined || galleryImages.length === 0) {
+          return currentIndex
+        }
 
-      const nextIndex =
-        (selectedImageIndex + offset + galleryImages.length) %
-        galleryImages.length
-
-      setSelectedImage(galleryImages[nextIndex])
+        return (
+          (currentIndex + offset + galleryImages.length) % galleryImages.length
+        )
+      })
     },
-    [selectedImageIndex],
+    [],
   )
 
   useEffect(() => {
@@ -67,7 +69,7 @@ export function PhotographyPage() {
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setSelectedImage(undefined)
+        setSelectedImageIndex(undefined)
       }
 
       if (event.key === 'ArrowLeft') {
@@ -85,6 +87,22 @@ export function PhotographyPage() {
       document.removeEventListener('keydown', handleKeyDown)
     }
   }, [selectedImage, showImageAtOffset])
+
+  useEffect(() => {
+    if (selectedImageIndex === undefined || galleryImages.length === 0) {
+      return
+    }
+
+    const imageIndexesToPreload = [
+      selectedImageIndex,
+      (selectedImageIndex + 1) % galleryImages.length,
+      (selectedImageIndex - 1 + galleryImages.length) % galleryImages.length,
+    ]
+
+    imageIndexesToPreload.forEach((imageIndex) => {
+      preloadPhotographyImage(galleryImages[imageIndex])
+    })
+  }, [selectedImageIndex])
 
   return (
     <main className="min-h-screen bg-[#050505] text-ivory">
@@ -139,7 +157,7 @@ export function PhotographyPage() {
                 className="group h-full w-full cursor-zoom-in border-0 bg-transparent p-0"
                 data-native-cursor="zoom-in"
                 onClick={() => {
-                  setSelectedImage(image)
+                  setSelectedImageIndex(index)
                 }}
                 type="button"
               >
@@ -175,7 +193,7 @@ export function PhotographyPage() {
             })}
             className="absolute right-4 top-4 h-11 w-11 cursor-pointer border border-white/30 bg-black/60 text-xl leading-none text-white transition hover:border-white sm:right-8 sm:top-8"
             onClick={() => {
-              setSelectedImage(undefined)
+              setSelectedImageIndex(undefined)
             }}
             type="button"
           >
@@ -216,7 +234,7 @@ export function PhotographyPage() {
             className="absolute inset-0 -z-10 cursor-zoom-out border-0 bg-transparent"
             data-native-cursor="zoom-out"
             onClick={() => {
-              setSelectedImage(undefined)
+              setSelectedImageIndex(undefined)
             }}
             type="button"
           />
@@ -224,6 +242,9 @@ export function PhotographyPage() {
             alt={getLocalizedImageAlt(selectedImage)}
             className="max-h-[92vh] max-w-full object-contain"
             decoding="async"
+            fetchPriority="high"
+            key={selectedImage.src}
+            loading="eager"
             src={selectedImage.src}
           />
         </div>

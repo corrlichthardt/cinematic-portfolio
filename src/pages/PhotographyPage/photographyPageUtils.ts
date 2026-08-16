@@ -37,3 +37,13 @@ export function getGalleryItemClassName(index: number): string {
 
   return 'min-h-[24rem] lg:min-h-[31rem]'
 }
+
+export function preloadPhotographyImage(image: PhotographyImage): void {
+  if (typeof Image === 'undefined') {
+    return
+  }
+
+  const preloadImage = new Image()
+  preloadImage.decoding = 'async'
+  preloadImage.src = image.src
+}
