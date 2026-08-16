@@ -47,20 +47,17 @@ export function PhotographyPage() {
       ),
     [intl],
   )
-  const showImageAtOffset = useCallback(
-    (offset: number) => {
-      setSelectedImageIndex((currentIndex) => {
-        if (currentIndex === undefined || galleryImages.length === 0) {
-          return currentIndex
-        }
+  const showImageAtOffset = useCallback((offset: number) => {
+    setSelectedImageIndex((currentIndex) => {
+      if (currentIndex === undefined || galleryImages.length === 0) {
+        return currentIndex
+      }
 
-        return (
-          (currentIndex + offset + galleryImages.length) % galleryImages.length
-        )
-      })
-    },
-    [],
-  )
+      return (
+        (currentIndex + offset + galleryImages.length) % galleryImages.length
+      )
+    })
+  }, [])
 
   useEffect(() => {
     if (!selectedImage) {
@@ -103,6 +100,27 @@ export function PhotographyPage() {
       preloadPhotographyImage(galleryImages[imageIndex])
     })
   }, [selectedImageIndex])
+
+  useEffect(() => {
+    if (!selectedImage) {
+      return undefined
+    }
+
+    const previousBodyOverflow = document.body.style.overflow
+    const previousDocumentOverflow = document.documentElement.style.overflow
+    const previousBodyOverscrollBehavior =
+      document.body.style.overscrollBehavior
+
+    document.body.style.overflow = 'hidden'
+    document.body.style.overscrollBehavior = 'contain'
+    document.documentElement.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow
+      document.body.style.overscrollBehavior = previousBodyOverscrollBehavior
+      document.documentElement.style.overflow = previousDocumentOverflow
+    }
+  }, [selectedImage])
 
   return (
     <main className="min-h-screen bg-[#050505] text-ivory">

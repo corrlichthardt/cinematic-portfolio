@@ -1,10 +1,14 @@
-import { screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { contactEmail, contactFormEndpoint } from '../../../common/constants'
 import { renderWithProviders } from '../../../test/renderWithProviders'
 import { ContactPage } from '..'
 
 describe('ContactPage', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it('renders the contact page', () => {
     renderWithProviders(<ContactPage />, { initialEntries: ['/contact'] })
 
@@ -76,5 +80,59 @@ describe('ContactPage', () => {
       'href',
       `mailto:${contactEmail}`,
     )
+  })
+
+  it('submits the form without leaving the page', async () => {
+    const fetchSpy = vi.spyOn(window, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+      }),
+    )
+    renderWithProviders(<ContactPage />, { initialEntries: ['/contact'] })
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), {
+      target: { value: 'Corrina' },
+    })
+    fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
+      target: { value: 'hello@example.com' },
+    })
+    fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), {
+      target: { value: 'Hello from the form' },
+    })
+    fireEvent.submit(screen.getByRole('form', { name: 'Contact form' }))
+
+    expect(screen.getByRole('button', { name: 'Sending...' })).toBeDisabled()
+
+    await waitFor(() => {
+      expect(fetchSpy).toHaveBeenCalledWith(
+        contactFormEndpoint,
+        expect.objectContaining({
+          headers: {
+            Accept: 'application/json',
+          },
+          method: 'POST',
+        }),
+      )
+    })
+
+    expect(
+      await screen.findByText('Thank you. Your message has been sent.'),
+    ).toHaveAttribute('role', 'status')
+    expect(screen.getByRole('button', { name: 'Send inquiry' })).toBeEnabled()
+  })
+
+  it('shows an error message when the form service rejects the request', async () => {
+    vi.spyOn(window, 'fetch').mockResolvedValue(
+      new Response(null, { status: 500 }),
+    )
+    renderWithProviders(<ContactPage />, { initialEntries: ['/contact'] })
+
+    fireEvent.submit(screen.getByRole('form', { name: 'Contact form' }))
+
+    expect(
+      await screen.findByText(
+        'Something went wrong. Please try again or email me directly.',
+      ),
+    ).toHaveAttribute('role', 'status')
   })
 })

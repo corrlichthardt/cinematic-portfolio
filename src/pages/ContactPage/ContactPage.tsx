@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useIntl } from 'react-intl'
 import { ScrollToTopButton } from '../../components/atoms/ScrollToTopButton'
 import { PageHeader } from '../../components/molecules/PageHeader'
@@ -5,8 +6,45 @@ import { SidePageLinks } from '../../components/molecules/SidePageLinks'
 import { SocialRail } from '../../components/molecules/SocialRail'
 import { contactEmail, contactFormEndpoint } from '../../common/constants'
 
+type ContactFormStatus = 'idle' | 'submitting' | 'success' | 'error'
+
+type ContactFormSubmitEvent = {
+  currentTarget: HTMLFormElement
+  preventDefault: () => void
+}
+
 export function ContactPage() {
   const intl = useIntl()
+  const [formStatus, setFormStatus] = useState<ContactFormStatus>('idle')
+  const isSubmitting = formStatus === 'submitting'
+
+  async function handleSubmit(event: ContactFormSubmitEvent) {
+    event.preventDefault()
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+
+    setFormStatus('submitting')
+
+    try {
+      const response = await fetch(contactFormEndpoint, {
+        body: formData,
+        headers: {
+          Accept: 'application/json',
+        },
+        method: 'POST',
+      })
+
+      if (!response.ok) {
+        throw new Error('Contact form submission failed')
+      }
+
+      form.reset()
+      setFormStatus('success')
+    } catch {
+      setFormStatus('error')
+    }
+  }
 
   return (
     <main className="min-h-screen bg-[#050505] text-ivory">
@@ -23,6 +61,7 @@ export function ContactPage() {
             aria-label={intl.formatMessage({ id: 'page.contact.formLabel' })}
             className="order-2 grid gap-5 lg:order-1"
             method="POST"
+            onSubmit={handleSubmit}
           >
             <input
               aria-hidden="true"
@@ -71,11 +110,30 @@ export function ContactPage() {
             </label>
 
             <button
-              className="mt-2 w-fit border border-white/30 bg-white px-6 py-3 text-[0.58rem] uppercase tracking-[0.36em] text-black transition hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="mt-2 w-fit border border-white/30 bg-white px-6 py-3 text-[0.58rem] uppercase tracking-[0.36em] text-black transition hover:bg-transparent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-wait disabled:opacity-60"
+              disabled={isSubmitting}
               type="submit"
             >
-              {intl.formatMessage({ id: 'page.contact.submitLabel' })}
+              {intl.formatMessage({
+                id: isSubmitting
+                  ? 'page.contact.submittingLabel'
+                  : 'page.contact.submitLabel',
+              })}
             </button>
+
+            {formStatus === 'success' || formStatus === 'error' ? (
+              <p
+                className={`text-sm leading-7 tracking-normal ${formStatus === 'success' ? 'text-white/72' : 'text-gold'}`}
+                role="status"
+              >
+                {intl.formatMessage({
+                  id:
+                    formStatus === 'success'
+                      ? 'page.contact.successMessage'
+                      : 'page.contact.errorMessage',
+                })}
+              </p>
+            ) : null}
           </form>
 
           <aside className="order-1 pl-0 text-white lg:order-2 lg:border-l lg:border-white/14 lg:pl-12">

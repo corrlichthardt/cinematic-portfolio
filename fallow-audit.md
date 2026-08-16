@@ -6,9 +6,9 @@
 
 | Metric | Value |
 |:-------|------:|
-| Total LOC | 5190 |
-| Avg Cyclomatic | 1.4 |
-| P90 Cyclomatic | 2 |
+| Total LOC | 5303 |
+| Avg Cyclomatic | 1.5 |
+| P90 Cyclomatic | 3 |
 | Dead Files | 0.0% |
 | Dead Exports | 0.0% |
 | Maintainability (avg) | 94.0 |
@@ -23,8 +23,9 @@
 |:-----|:---------------|:-------|:--------|:----------|:--------|:-----|
 | `src/contexts/LanguageContext/LanguageProvider.tsx` | 89.1 | 1 | 2 | 0% | 0.24 | 10.4 |
 | `src/components/molecules/PageHeader/PageHeader.tsx` | 92.0 | 1 | 2 | 0% | 0.12 | 8.2 |
-| `src/pages/PhotographyPage/PhotographyPage.tsx` | 90.3 | 1 | 4 | 0% | 0.11 | 7.5 |
+| `src/pages/PhotographyPage/PhotographyPage.tsx` | 90.0 | 1 | 4 | 0% | 0.12 | 7.5 |
 | `src/components/molecules/MoonPhaseNavigation/MoonPhaseNavigationParts.tsx` | 89.8 | 1 | 5 | 0% | 0.10 | 7.2 |
+| `src/pages/ContactPage/ContactPage.tsx` | 91.0 | 1 | 5 | 0% | 0.06 | 6.1 |
 | `src/components/molecules/MoonPhaseNavigation/MoonPhaseNavigation.tsx` | 90.4 | 1 | 5 | 0% | 0.08 | 5.1 |
 | `src/components/atoms/CustomCursor/CustomCursor.tsx` | 94.2 | 1 | 1 | 0% | 0.22 | 5.1 |
 | `src/pages/VideographyPage/VideographyPage.tsx` | 91.3 | 1 | 5 | 0% | 0.05 | 4.9 |
@@ -49,7 +50,6 @@
 | `src/components/organisms/MoonLogoLoader/hooks/useBodyScrollLock.ts` | 97.6 | 1 | 0 | 0% | 0.24 | 2.9 |
 | `src/components/atoms/ScrollToTopButton/__tests__/ScrollToTopButton.test.tsx` | 92.0 | 0 | 2 | 0% | 0.12 | 1.2 |
 | `src/App.test.tsx` | 92.3 | 0 | 2 | 0% | 0.11 | 1.2 |
-| `src/pages/ContactPage/ContactPage.tsx` | 92.5 | 1 | 5 | 0% | 0.01 | 1.0 |
 | `src/components/organisms/MoonLogoLoader/__tests__/MoonLogoLoader.test.tsx` | 92.7 | 0 | 2 | 0% | 0.11 | 1.2 |
 | `src/pages/ServicesPage/ServicesPage.tsx` | 92.7 | 1 | 4 | 0% | 0.03 | 1.2 |
 | `src/pages/WebsitesPage/WebsitesPage.tsx` | 92.7 | 1 | 4 | 0% | 0.03 | 1.2 |
@@ -57,9 +57,9 @@
 | `src/components/organisms/HomeHero/HomeHero.tsx` | 93.0 | 1 | 4 | 0% | 0.03 | 1.0 |
 | `src/components/molecules/SocialRail/__tests__/SocialRail.test.tsx` | 93.1 | 0 | 2 | 0% | 0.11 | 1.2 |
 | `src/components/molecules/SocialRail/SocialRail.tsx` | 93.2 | 1 | 3 | 0% | 0.05 | 1.2 |
+| `src/pages/ContactPage/__tests__/ContactPage.test.tsx` | 93.3 | 0 | 3 | 0% | 0.04 | 1.2 |
 | `src/components/atoms/ScrollToTopButton/ScrollToTopButton.tsx` | 93.7 | 1 | 2 | 0% | 0.10 | 2.0 |
 | `src/components/atoms/BrandLogo/__tests__/BrandLogo.test.tsx` | 93.8 | 0 | 2 | 0% | 0.12 | 1.2 |
-| `src/pages/ContactPage/__tests__/ContactPage.test.tsx` | 93.9 | 0 | 3 | 0% | 0.02 | 1.2 |
 | `src/pages/AboutPage/AboutPage.tsx` | 93.9 | 1 | 3 | 0% | 0.02 | 1.0 |
 | `src/pages/ShopPage/ShopPage.tsx` | 93.9 | 1 | 3 | 0% | 0.03 | 1.0 |
 | `src/contexts/LanguageContext/useLanguage.ts` | 96.1 | 1 | 1 | 0% | 0.15 | 2.0 |
@@ -88,15 +88,16 @@
 
 **Average maintainability index:** 94.0/100
 
-### Hotspots (3 files, since 6 months)
+### Hotspots (4 files, since 6 months)
 
 | File | Score | Commits | Churn | Density | Fan-in | Trend |
 |:-----|:------|:--------|:------|:--------|:-------|:------|
-| `src/pages/ContactPage/__tests__/ContactPage.test.tsx` | 66.7 | 5 | 108 | 0.02 | 0 | cooling |
-| `src/components/organisms/HomeHero/HomeHero.tsx` | 59.8 | 3 | 44 | 0.03 | 1 | cooling |
-| `src/pages/ContactPage/ContactPage.tsx` | 33.3 | 5 | 183 | 0.01 | 1 | cooling |
+| `src/pages/PhotographyPage/PhotographyPage.tsx` | 60.2 | 3 | 292 | 0.12 | 1 | accelerating |
+| `src/pages/ContactPage/ContactPage.tsx` | 50.0 | 5 | 183 | 0.06 | 1 | cooling |
+| `src/pages/ContactPage/__tests__/ContactPage.test.tsx` | 33.3 | 5 | 108 | 0.04 | 0 | cooling |
+| `src/components/organisms/HomeHero/HomeHero.tsx` | 14.9 | 3 | 44 | 0.03 | 1 | cooling |
 
-*59 files excluded (< 3 commits)*
+*58 files excluded (< 3 commits)*
 
 ---
 
