@@ -2,40 +2,10 @@ import { useIntl } from 'react-intl'
 import { PageHeader } from '../../components/molecules/PageHeader'
 import { SidePageLinks } from '../../components/molecules/SidePageLinks'
 import { SocialRail } from '../../components/molecules/SocialRail'
-import { contactEmail } from '../../common/constants'
-import { buildContactMailtoUrl } from './contactPageUtils'
-import type { ContactFormSubmitHandler } from './types'
+import { contactEmail, contactFormEndpoint } from '../../common/constants'
 
 export function ContactPage() {
   const intl = useIntl()
-
-  const handleSubmit: ContactFormSubmitHandler = (event) => {
-    event.preventDefault()
-
-    const formData = new FormData(event.currentTarget)
-    window.location.href = buildContactMailtoUrl({
-      email: contactEmail,
-      subject: intl.formatMessage({ id: 'page.contact.emailSubject' }),
-      fields: [
-        {
-          label: intl.formatMessage({ id: 'page.contact.nameLabel' }),
-          value: formData.get('name'),
-        },
-        {
-          label: intl.formatMessage({ id: 'page.contact.emailLabel' }),
-          value: formData.get('email'),
-        },
-        {
-          label: intl.formatMessage({ id: 'page.contact.projectLabel' }),
-          value: formData.get('project'),
-        },
-        {
-          label: intl.formatMessage({ id: 'page.contact.messageLabel' }),
-          value: formData.get('message'),
-        },
-      ],
-    })
-  }
 
   return (
     <main className="min-h-screen bg-[#050505] text-ivory">
@@ -48,10 +18,19 @@ export function ContactPage() {
         />
         <section className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-5 pb-28 pt-12 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(18rem,0.92fr)] lg:px-12">
           <form
+            action={contactFormEndpoint}
             aria-label={intl.formatMessage({ id: 'page.contact.formLabel' })}
             className="order-2 grid gap-5 lg:order-1"
-            onSubmit={handleSubmit}
+            method="POST"
           >
+            <input
+              aria-hidden="true"
+              autoComplete="off"
+              className="hidden"
+              name="_gotcha"
+              tabIndex={-1}
+              type="text"
+            />
             <label className="grid gap-2 text-[0.58rem] uppercase tracking-[0.38em] text-white/68">
               {intl.formatMessage({ id: 'page.contact.nameLabel' })}
               <input

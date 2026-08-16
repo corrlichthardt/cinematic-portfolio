@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { contactEmail } from '../../../common/constants'
+import { contactEmail, contactFormEndpoint } from '../../../common/constants'
 import { renderWithProviders } from '../../../test/renderWithProviders'
 import { ContactPage } from '..'
 
@@ -42,9 +42,17 @@ describe('ContactPage', () => {
       'order-2',
       'lg:order-1',
     )
-    expect(
-      screen.getByRole('form', { name: 'Contact form' }),
-    ).not.toHaveAttribute('action')
+    expect(screen.getByRole('form', { name: 'Contact form' })).toHaveAttribute(
+      'action',
+      contactFormEndpoint,
+    )
+    expect(screen.getByRole('form', { name: 'Contact form' })).toHaveAttribute(
+      'method',
+      'POST',
+    )
+    expect(document.querySelector('input[name="_gotcha"]')).toHaveClass(
+      'hidden',
+    )
     expect(screen.getByRole('textbox', { name: 'Name' })).toBeRequired()
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
       'type',
@@ -64,8 +72,9 @@ describe('ContactPage', () => {
         .getByRole('heading', { name: 'Start the story here' })
         .closest('aside'),
     ).not.toHaveClass('border-l')
-    expect(
-      screen.getByRole('link', { name: contactEmail }),
-    ).toHaveAttribute('href', `mailto:${contactEmail}`)
+    expect(screen.getByRole('link', { name: contactEmail })).toHaveAttribute(
+      'href',
+      `mailto:${contactEmail}`,
+    )
   })
 })
