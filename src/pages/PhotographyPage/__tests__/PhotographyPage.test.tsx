@@ -54,6 +54,9 @@ describe('PhotographyPage', () => {
     expect(
       screen.getByRole('dialog', { name: 'Photography 1 website' }),
     ).toBeInTheDocument()
+    expect(document.body.style.overflow).toBe('hidden')
+    expect(document.body.style.position).toBe('fixed')
+    expect(document.documentElement.style.overflow).toBe('hidden')
     expect(screen.getByRole('button', { name: 'Previous' })).toHaveClass(
       'bottom-5',
       'sm:top-1/2',
@@ -100,5 +103,8 @@ describe('PhotographyPage', () => {
     expect(
       screen.queryByRole('dialog', { name: 'Photography 2 website' }),
     ).not.toBeInTheDocument()
+    expect(document.body.style.overflow).toBe('')
+    expect(document.body.style.position).toBe('')
+    expect(document.documentElement.style.overflow).toBe('')
   })
 })

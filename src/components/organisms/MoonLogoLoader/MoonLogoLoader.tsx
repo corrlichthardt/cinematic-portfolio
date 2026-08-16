@@ -1,5 +1,5 @@
 import { useIntl } from 'react-intl'
-import { useBodyScrollLock } from './hooks/useBodyScrollLock'
+import { useDocumentScrollLock } from '../../../hooks/useDocumentScrollLock'
 import { useLoaderLifecycle } from './hooks/useLoaderLifecycle'
 import type { MoonLogoLoaderProps, Star, StarStyle } from './types'
 
@@ -320,7 +320,7 @@ export function MoonLogoLoader({
     durationMs,
     onComplete,
   })
-  useBodyScrollLock(isVisible)
+  useDocumentScrollLock(isVisible)
 
   if (!isVisible) {
     return null

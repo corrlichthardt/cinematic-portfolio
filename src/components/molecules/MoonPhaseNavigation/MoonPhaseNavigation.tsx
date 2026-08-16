@@ -14,7 +14,7 @@ import {
   NavigationSurface,
   OrbitDecorations,
 } from './MoonPhaseNavigationParts'
-import { useDocumentScrollLock } from './hooks/useDocumentScrollLock'
+import { useDocumentScrollLock } from '../../../hooks/useDocumentScrollLock'
 import { useIntl } from 'react-intl'
 import { useLocation } from 'react-router-dom'
 import { useState } from 'react'

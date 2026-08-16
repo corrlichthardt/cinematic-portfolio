@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useIntl } from 'react-intl'
 import { ScrollToTopButton } from '../../components/atoms/ScrollToTopButton'
 import { PageHeader } from '../../components/molecules/PageHeader'
+import { useDocumentScrollLock } from '../../hooks/useDocumentScrollLock'
 import {
   getGalleryItemClassName,
   getPhotographyImages,
@@ -39,6 +40,7 @@ export function PhotographyPage() {
     selectedImageIndex === undefined
       ? undefined
       : galleryImages[selectedImageIndex]
+  useDocumentScrollLock(Boolean(selectedImage))
   const getLocalizedImageAlt = useCallback(
     (image: PhotographyImage) =>
       intl.formatMessage(
@@ -100,27 +102,6 @@ export function PhotographyPage() {
       preloadPhotographyImage(galleryImages[imageIndex])
     })
   }, [selectedImageIndex])
-
-  useEffect(() => {
-    if (!selectedImage) {
-      return undefined
-    }
-
-    const previousBodyOverflow = document.body.style.overflow
-    const previousDocumentOverflow = document.documentElement.style.overflow
-    const previousBodyOverscrollBehavior =
-      document.body.style.overscrollBehavior
-
-    document.body.style.overflow = 'hidden'
-    document.body.style.overscrollBehavior = 'contain'
-    document.documentElement.style.overflow = 'hidden'
-
-    return () => {
-      document.body.style.overflow = previousBodyOverflow
-      document.body.style.overscrollBehavior = previousBodyOverscrollBehavior
-      document.documentElement.style.overflow = previousDocumentOverflow
-    }
-  }, [selectedImage])
 
   return (
     <main className="min-h-screen bg-[#050505] text-ivory">
