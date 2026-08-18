@@ -16,7 +16,7 @@ export function HeroHeading({ title }: HeroHeadingProps) {
           className="mt-1 h-px w-10 bg-gold opacity-80"
         />
       </div>
-      <div className="hidden w-full items-end justify-between gap-6 md:flex">
+      <div className="hidden w-full items-end justify-between gap-6 [@media_(min-width:1450px)]:flex">
         <Eyebrow
           label={intl.formatMessage({ id: 'hero.eyebrow.world' })}
           detail={intl.formatMessage({ id: 'hero.eyebrow.worldDetail' })}
@@ -31,11 +31,11 @@ export function HeroHeading({ title }: HeroHeadingProps) {
       <div className="flex items-center justify-end">
         <span
           aria-hidden="true"
-          className="mb-6 hidden h-px w-10 bg-gold opacity-80 md:block"
+          className="mb-6 hidden h-px w-10 bg-gold opacity-80 [@media_(min-width:1450px)]:block"
         />
       </div>
 
-      <h1 className="font-brand-name text-[clamp(4.2rem,12vw,9.5rem)] leading-[0.82] tracking-[0.02em] text-ivory drop-shadow-[0_6px_25px_rgba(0,0,0,0.55)]">
+      <h1 className="font-brand-name text-[clamp(4.2rem,12vw,9.5rem)] leading-[0.82] tracking-[0.02em] text-ivory drop-shadow-[0_6px_25px_rgba(0,0,0,0.55)] sm:pl-0 md:pl-8 [@media_(min-width:1450px)]:pl-0">
         {title}
       </h1>
     </div>

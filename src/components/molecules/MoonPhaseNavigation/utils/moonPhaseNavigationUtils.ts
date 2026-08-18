@@ -95,8 +95,10 @@ export function getNavigationSurfaceClassName({
 }: NavigationSurfaceClassNameOptions): string {
   const layoutClasses = fullScreenMenu
     ? `inset-x-0 bottom-0 top-20 overflow-y-auto py-5 md:absolute md:inset-auto md:left-0 md:top-0 md:max-h-[calc(100vh-8rem)] md:w-[min(24rem,calc(100vw-2rem))] md:p-6 ${lightDesktopMenuClasses}`
-    : 'inset-0 overflow-hidden bg-black md:contents md:overflow-visible md:bg-transparent md:p-0 md:opacity-100 md:shadow-none md:backdrop-blur-0'
-  const closedClasses = fullScreenMenu ? '' : 'md:visible'
+    : 'inset-0 overflow-hidden bg-black [@media_(min-width:768px)_and_(min-height:851px)]:contents [@media_(min-width:768px)_and_(min-height:851px)]:overflow-visible [@media_(min-width:768px)_and_(min-height:851px)]:bg-transparent [@media_(min-width:768px)_and_(min-height:851px)]:p-0 [@media_(min-width:768px)_and_(min-height:851px)]:opacity-100 [@media_(min-width:768px)_and_(min-height:851px)]:shadow-none [@media_(min-width:768px)_and_(min-height:851px)]:backdrop-blur-0'
+  const closedClasses = fullScreenMenu
+    ? ''
+    : '[@media_(min-width:768px)_and_(min-height:851px)]:visible'
   const visibilityClasses = isMobileMenuOpen
     ? 'visible opacity-100'
     : `invisible opacity-0 ${closedClasses}`
@@ -113,10 +115,10 @@ export function getNavigationSurfaceInnerClassName({
   }
 
   if (hasMobileFooter) {
-    return 'relative mt-20 flex max-h-[calc(100svh-9.5rem)] flex-col gap-4 overflow-y-auto pb-4 md:mt-0 md:max-h-none md:overflow-visible md:p-0 md:contents'
+    return 'relative mt-20 flex max-h-[calc(100svh-9.5rem)] flex-col gap-4 overflow-y-auto pb-4 [@media_(min-width:768px)_and_(min-height:851px)]:mt-0 [@media_(min-width:768px)_and_(min-height:851px)]:max-h-none [@media_(min-width:768px)_and_(min-height:851px)]:overflow-visible [@media_(min-width:768px)_and_(min-height:851px)]:p-0 [@media_(min-width:768px)_and_(min-height:851px)]:contents'
   }
 
-  return 'relative mt-20 flex min-h-full max-h-[calc(100svh-5rem)] flex-col justify-between gap-4 overflow-y-auto py-5 md:mt-0 md:max-h-none md:overflow-visible md:p-0 md:contents'
+  return 'relative mt-20 flex min-h-full max-h-[calc(100svh-5rem)] flex-col justify-between gap-4 overflow-y-auto py-5 [@media_(min-width:768px)_and_(min-height:851px)]:mt-0 [@media_(min-width:768px)_and_(min-height:851px)]:max-h-none [@media_(min-width:768px)_and_(min-height:851px)]:overflow-visible [@media_(min-width:768px)_and_(min-height:851px)]:p-0 [@media_(min-width:768px)_and_(min-height:851px)]:contents'
 }
 
 export function getHomeLinkClassName({
@@ -124,5 +126,5 @@ export function getHomeLinkClassName({
   homeLinkToneClasses,
   lightDesktopHomeLinkClasses,
 }: HomeLinkClassNameOptions): string {
-  return `block w-full border px-5 py-4 text-center text-[0.62rem] uppercase tracking-[0.34em] transition ${homeLinkToneClasses} ${lightDesktopHomeLinkClasses} ${fullScreenMenu ? '' : 'md:hidden'}`
+  return `block w-full border px-5 py-4 text-center text-[0.62rem] uppercase tracking-[0.34em] transition ${homeLinkToneClasses} ${lightDesktopHomeLinkClasses} ${fullScreenMenu ? '' : '[@media_(min-width:768px)_and_(min-height:851px)]:hidden'}`
 }

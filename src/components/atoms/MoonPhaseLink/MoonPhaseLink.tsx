@@ -23,7 +23,7 @@ function MoonPhaseLinkContent({
     <>
       <span
         className={joinClasses(
-          'relative flex h-10 w-10 items-center justify-center rounded-full border shadow-[0_0_24px_rgba(0,0,0,0.35)] transition duration-300 md:h-9 md:w-9',
+          'relative flex h-10 w-10 items-center justify-center rounded-full border shadow-[0_0_24px_rgba(0,0,0,0.35)] transition duration-300 [@media_(min-width:768px)_and_(min-height:851px)]:h-9 [@media_(min-width:768px)_and_(min-height:851px)]:w-9',
           classNames.orbClasses,
         )}
       >

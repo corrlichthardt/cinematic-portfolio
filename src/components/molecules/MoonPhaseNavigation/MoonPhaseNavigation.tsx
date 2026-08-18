@@ -44,7 +44,7 @@ export function MoonPhaseNavigation({
   return (
     <nav
       aria-label={choosePathLabel}
-      className={`pointer-events-auto flex w-auto flex-col items-start justify-start ${fullScreenMenu ? `absolute left-0 top-0 h-0 w-0 ${getFullScreenMenuPositionClassName(menuTone)}` : 'relative md:h-[29.15rem] md:w-[29.15rem] md:items-center md:justify-center md:p-0 lg:h-152 lg:w-152'}`}
+      className={`pointer-events-auto flex w-auto flex-col items-start justify-start ${fullScreenMenu ? `absolute left-0 top-0 h-0 w-0 ${getFullScreenMenuPositionClassName(menuTone)}` : 'relative [@media_(min-width:768px)_and_(min-height:851px)]:h-[29.15rem] [@media_(min-width:768px)_and_(min-height:851px)]:w-[29.15rem] [@media_(min-width:768px)_and_(min-height:851px)]:items-center [@media_(min-width:768px)_and_(min-height:851px)]:justify-center [@media_(min-width:768px)_and_(min-height:851px)]:p-0 lg:h-152 lg:w-152 [@media_(max-height:850px)]:lg:h-auto [@media_(max-height:850px)]:lg:w-auto'}`}
     >
       <MobileMenuTrigger
         controlsId={mobileMenuId}
@@ -54,7 +54,7 @@ export function MoonPhaseNavigation({
         onToggle={handleMobileMenuToggle}
       />
       <p
-        className={`absolute left-1/2 top-[calc(50%-.9rem)] hidden -translate-x-1/2 text-[0.55rem] uppercase tracking-[0.35em] text-white/60 md:block ${fullScreenMenu ? 'md:hidden' : ''}`}
+        className={`absolute left-1/2 top-[calc(50%-.9rem)] hidden -translate-x-1/2 text-[0.55rem] uppercase tracking-[0.35em] text-white/60 [@media_(min-width:768px)_and_(min-height:851px)]:block ${fullScreenMenu ? 'md:hidden' : ''}`}
       >
         {choosePathLabel}
       </p>
@@ -77,7 +77,7 @@ export function MoonPhaseNavigation({
         showMobileSocialLinks={showMobileSocialLinks}
       >
         <div
-          className={`flex flex-col items-start ${fullScreenMenu ? 'gap-4 md:gap-5' : 'gap-4 md:contents'}`}
+          className={`flex flex-col items-start ${fullScreenMenu ? 'gap-4 md:gap-5' : 'gap-4 [@media_(min-width:768px)_and_(min-height:851px)]:contents'}`}
         >
           {moonLinks.map((moonLink) => (
             <MoonLinkItem

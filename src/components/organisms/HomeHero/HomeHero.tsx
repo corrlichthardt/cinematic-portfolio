@@ -13,7 +13,7 @@ export function HomeHero() {
       aria-label={intl.formatMessage({ id: 'hero.ariaLabel' })}
     >
       <SidePageLinks />
-      <div className="pointer-events-none absolute left-0 top-0 z-[60] flex justify-start px-5 py-4 md:inset-x-0 md:left-0 md:top-[45%] md:-translate-y-1/2 md:justify-center md:px-4 md:py-0">
+      <div className="pointer-events-none absolute left-0 top-0 z-[60] flex justify-start px-5 py-4 [@media_(min-width:768px)_and_(min-height:851px)]:inset-x-0 [@media_(min-width:768px)_and_(min-height:851px)]:left-0 [@media_(min-width:768px)_and_(min-height:851px)]:top-[45%] [@media_(min-width:768px)_and_(min-height:851px)]:-translate-y-1/2 [@media_(min-width:768px)_and_(min-height:851px)]:justify-center [@media_(min-width:768px)_and_(min-height:851px)]:px-4 [@media_(min-width:768px)_and_(min-height:851px)]:py-0">
         <MoonPhaseNavigation showMobileSocialLinks />
       </div>
 
