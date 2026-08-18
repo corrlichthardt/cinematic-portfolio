@@ -53,11 +53,11 @@ export function MoonPhaseNavigation({
         mobileTrigger={mobileTrigger}
         onToggle={handleMobileMenuToggle}
       />
-      <p
-        className={`absolute left-1/2 top-[calc(50%-.9rem)] hidden -translate-x-1/2 text-[0.55rem] uppercase tracking-[0.35em] text-white/60 [@media_(min-width:768px)_and_(min-height:851px)]:block ${fullScreenMenu ? 'md:hidden' : ''}`}
-      >
-        {choosePathLabel}
-      </p>
+      {!fullScreenMenu ? (
+        <p className="absolute left-1/2 top-[calc(50%-.9rem)] hidden -translate-x-1/2 text-[0.55rem] uppercase tracking-[0.35em] text-white/60 [@media_(min-width:768px)_and_(min-height:851px)]:block">
+          {choosePathLabel}
+        </p>
+      ) : null}
       <OrbitDecorations
         fullScreenMenu={fullScreenMenu}
         isMobileMenuOpen={isMobileMenuOpen}

@@ -59,6 +59,7 @@ describe('PageHeader', () => {
     expect(
       document.querySelector('nav[aria-label="Choose your path"]'),
     ).toHaveClass('md:top-full')
+    expect(screen.queryByText('Choose your path')).not.toBeInTheDocument()
     expect(document.querySelector('#header-mobile-moon-path')).toHaveClass(
       'top-20',
       'overflow-y-auto',
