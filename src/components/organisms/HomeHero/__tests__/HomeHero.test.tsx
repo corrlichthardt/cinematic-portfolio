@@ -7,9 +7,11 @@ describe('HomeHero', () => {
   it('renders the homepage hero landmark and title', () => {
     renderWithProviders(<HomeHero />)
 
-    expect(
-      screen.getByRole('main', { name: 'Homepage hero' }),
-    ).toBeInTheDocument()
+    const hero = screen.getByRole('main', { name: 'Homepage hero' })
+
+    expect(hero).toBeInTheDocument()
+    expect(hero).toHaveClass('h-svh', 'min-h-svh', 'overflow-hidden')
+    expect(hero).not.toHaveClass('md:min-h-screen')
     expect(
       screen.getByRole('heading', { name: 'Corrina Lichthardt' }),
     ).toBeInTheDocument()
