@@ -44,6 +44,14 @@ describe('PhotographyPage', () => {
 
   it('opens a full image view from a gallery tile', () => {
     renderWithProviders(<PhotographyPage />)
+    const lastImageAlt = within(
+      screen.getByRole('region', { name: 'Selected photography' }),
+    )
+      .getAllByRole('img')
+      .at(-1)
+      ?.getAttribute('alt')
+
+    expect(lastImageAlt).toBeTruthy()
 
     fireEvent.click(
       screen.getByRole('button', {
@@ -69,7 +77,7 @@ describe('PhotographyPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Previous' }))
 
     expect(
-      screen.getByRole('dialog', { name: 'Photography 56 website' }),
+      screen.getByRole('dialog', { name: lastImageAlt ?? '' }),
     ).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
